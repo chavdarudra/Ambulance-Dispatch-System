@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Ambulance Dispatcher</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1>🚑 Emergency Ambulance Dispatcher</h1>
+          <p>Real-time Emergency Response Management System</p>
+        </div>
+      </header>
+
+      <!-- Main Dashboard -->
+      <main class="dashboard">
+        <!-- Statistics Section -->
+        <section class="stats-section">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+              <h3>Total Emergencies</h3>
+              <p id="totalEmergencies">0</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-content">
+              <h3>Pending</h3>
+              <p id="pendingEmergencies">0</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🚗</div>
+            <div class="stat-content">
+              <h3>Assigned</h3>
+              <p id="assignedEmergencies">0</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+              <h3>Completed</h3>
+              <p id="completedEmergencies">0</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🏥</div>
+            <div class="stat-content">
+              <h3>Available Ambulances</h3>
+              <p id="availableAmbulances">0</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🔴</div>
+            <div class="stat-content">
+              <h3>Busy Ambulances</h3>
+              <p id="busyAmbulances">0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Control Section -->
+        <section class="control-section">
+          <div class="control-panel">
+            <h2>📍 Report New Emergency</h2>
+            <form id="emergencyForm">
+              <div class="form-group">
+                <label for="latitude">Latitude:</label>
+                <input
+                  type="number"
+                  id="latitude"
+                  step="0.0001"
+                  value="40.7128"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="longitude">Longitude:</label>
+                <input
+                  type="number"
+                  id="longitude"
+                  step="0.0001"
+                  value="-74.006"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="severity">Severity (1-5):</label>
+                <select id="severity" required>
+                  <option value="">Select Severity</option>
+                  <option value="1">1 - Minor</option>
+                  <option value="2">2 - Moderate</option>
+                  <option value="3">3 - Serious</option>
+                  <option value="4">4 - Critical</option>
+                  <option value="5">5 - Life Threatening</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" placeholder="Describe the emergency..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Create Emergency</button>
+            </form>
+          </div>
+
+          <div class="quick-actions">
+            <h2>⚡ Quick Actions</h2>
+            <button class="btn btn-secondary" onclick="refreshData()">
+              🔄 Refresh Data
+            </button>
+            <button class="btn btn-secondary" onclick="clearEmergencies()">
+              🗑️ Clear Completed
+            </button>
+            <button class="btn btn-secondary" onclick="generateRandomEmergency()">
+              🎲 Generate Random
+            </button>
+          </div>
+        </section>
+
+        <!-- Ambulances Section -->
+        <section class="ambulances-section">
+          <h2>🚗 Available Ambulances</h2>
+          <div id="ambulancesList" class="ambulances-grid"></div>
+        </section>
+
+        <!-- Emergencies Section -->
+        <section class="emergencies-section">
+          <h2>🚨 Active Emergencies</h2>
+          <div id="emergenciesList" class="emergencies-list"></div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>© 2026 Emergency Ambulance Dispatcher | Data Structures & Algorithms System</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
