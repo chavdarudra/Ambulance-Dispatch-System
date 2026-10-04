@@ -4,7 +4,7 @@ const bodyParser = require('body-parser');
 const { AmbulanceDispatcher } = require('./src/dispatcher');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -180,7 +180,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   initializeSampleData();
   console.log(`
 ╔════════════════════════════════════════════╗
